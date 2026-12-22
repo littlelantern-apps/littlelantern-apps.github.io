@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Taiwan 101 台灣生活通</title><link rel="stylesheet" href="style.css"></head><body>
+<main>
+<header><div><h1 data-t="name"></h1><p data-t="tag"></p></div><button id="lang" class="ghost"></button></header>
+<section id="plan"><div class="card setup"><label for="date" data-t="arrive"></label><input type="date" id="date"><div class="seg" id="visa"></div><p id="deadline"></p></div><div class="bar"><div id="fill"></div></div><p id="progress" class="mut" aria-live="polite"></p><div id="tasks"></div></section>
+<section id="guides" hidden><input id="gq" type="search" autocomplete="off"><div id="glist"></div></section>
+<section id="phrases" hidden><input id="pq" type="search" autocomplete="off"><div id="pcats" class="chips"></div><div id="plist"></div></section>
+<section id="help" hidden><div id="hlist"></div><p class="mut" data-t="helpnote"></p></section>
+<p class="fine" data-t="fine"></p></main>
+<nav><button data-tab="plan"><i>✅</i><span data-t="plan"></span></button><button data-tab="guides"><i>📖</i><span data-t="guides"></span></button><button data-tab="phrases"><i>💬</i><span data-t="phrases"></span></button><button data-tab="help"><i>🆘</i><span data-t="help"></span></button></nav>
+<div id="sheet" class="back" hidden><div class="sheet" role="dialog" aria-modal="true" tabindex="-1"></div></div><div id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script><script src="app.js"></script></body></html>
