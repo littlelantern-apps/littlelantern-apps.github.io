@@ -1,0 +1,66 @@
+// Prices copied from each chain's own website on the "checked" date. Add nothing without an official source and a date.
+const SHOPS = {
+  yoshinoya: { zh: '吉野家', en: 'Yoshinoya', checked: '2026-12-22', url: 'https://yoshinoya.com.tw/menu/', color: '#d9651f', note: ['炸物 10:30–22:00，雞肉 05:00–22:00', 'Fried items 10:30–22:00, chicken 05:00–22:00'] },
+  sanshang: { zh: '三商巧福', en: 'San Shang Chiao Fu', checked: '2026-12-22', url: 'https://www.3375.com.tw/Menu/FoodMenu', color: '#b3262e', note: ['官網建議售價', "Chain's suggested price"] },
+  mos: { zh: '摩斯漢堡', en: 'MOS Burger', checked: '2026-12-22', url: 'https://www.mos.com.tw/menu/set.aspx', color: '#1f7a4d', note: ['單點價格', 'Single item price'] }
+};
+// id, shop, Chinese, English, kind, main ingredients named on the menu, sizes, note
+const S = '小', M = '中', L = '大', X = '特盛', R = '飯大';
+const DISHES = [
+  ['y1', 'yoshinoya', '牛丼', 'Beef bowl', 'rice', 'beef', [[S, 89], [M, 99], [L, 129], [X, 169]]],
+  ['y2', 'yoshinoya', '鮮蔬牛丼', 'Beef bowl with vegetables', 'rice', 'beef', [[S, 89], [M, 99], [L, 129]]],
+  ['y3', 'yoshinoya', '鮮蔥溫泉蛋牛丼', 'Beef bowl, scallion and soft egg', 'rice', 'beef egg', [[S, 119], [M, 129], [L, 159], [X, 199]]],
+  ['y4', 'yoshinoya', '泡菜溫泉蛋牛丼', 'Beef bowl, kimchi and soft egg', 'rice', 'beef egg', [[S, 119], [M, 129], [L, 159], [X, 199]]],
+  ['y5', 'yoshinoya', '三味起司牛丼', 'Beef bowl with cheese', 'rice', 'beef', [[S, 129], [M, 139], [L, 169], [X, 209]]],
+  ['y6', 'yoshinoya', '豚丼', 'Pork bowl', 'rice', 'pork', [[S, 89], [M, 125], [L, 155], [X, 195]]],
+  ['y7', 'yoshinoya', '鮮蔬豚丼', 'Pork bowl with vegetables', 'rice', 'pork', [[S, 89], [M, 125], [L, 155]]],
+  ['y8', 'yoshinoya', '鮮蔥溫泉蛋豚丼', 'Pork bowl, scallion and soft egg', 'rice', 'pork egg', [[S, 119], [M, 155], [L, 185], [X, 225]]],
+  ['y9', 'yoshinoya', '泡菜溫泉蛋豚丼', 'Pork bowl, kimchi and soft egg', 'rice', 'pork egg', [[S, 119], [M, 155], [L, 185], [X, 225]]],
+  ['y10', 'yoshinoya', '三味起司豚丼', 'Pork bowl with cheese', 'rice', 'pork', [[S, 129], [M, 165], [L, 195], [X, 235]]],
+  ['y11', 'yoshinoya', '照燒雞腿排丼', 'Teriyaki chicken bowl', 'rice', 'chicken', [[M, 130], [X, 200]]],
+  ['y12', 'yoshinoya', '日式唐揚雞丼', 'Karaage chicken bowl', 'rice', 'chicken', [[M, 175], [L, 215]]],
+  ['y13', 'yoshinoya', '鹽麴雞排丼', 'Salt-koji chicken cutlet bowl', 'rice', 'chicken', [[M, 190], [R, 210]]],
+  ['y14', 'yoshinoya', '台灣鯛（吳郭魚）丼', 'Taiwan tilapia bowl', 'rice', 'seafood', [[M, 138], [R, 158]], ['小心魚刺', 'May contain fish bones']],
+  ['y15', 'yoshinoya', '和風咖哩飯', 'Plain Japanese curry rice', 'rice', 'unknown', [[M, 105], [R, 125]]],
+  ['y16', 'yoshinoya', '牛／豚肉咖哩飯', 'Beef or pork curry rice', 'rice', 'beef pork', [[M, 160], [R, 180]]],
+  ['y17', 'yoshinoya', '雞腿排咖哩飯', 'Chicken curry rice', 'rice', 'chicken', [[M, 170], [R, 190]]],
+  ['y18', 'yoshinoya', '蔥鹽雞鐵板定食', 'Scallion-salt chicken set', 'rice', 'chicken', [['', 155]], ['限內用', 'Dine-in only']],
+  ['y19', 'yoshinoya', '照燒雞鐵板定食', 'Teriyaki chicken set', 'rice', 'chicken', [['', 155]], ['限內用', 'Dine-in only']],
+  ['y20', 'yoshinoya', '蔥鹽牛／豚鐵板定食', 'Scallion-salt beef or pork set', 'rice', 'beef pork', [['', 185]], ['限內用', 'Dine-in only']],
+  ['y21', 'yoshinoya', '醬燒牛／豚鐵板定食', 'Soy-glazed beef or pork set', 'rice', 'beef pork', [['', 185]], ['限內用', 'Dine-in only']],
+  ['y22', 'yoshinoya', '照燒雞腿&牛／豚丼', 'Teriyaki chicken with beef or pork', 'rice', 'chicken beef pork', [[M, 170], [L, 195]]],
+  ['y23', 'yoshinoya', '牛肉壽喜燒', 'Beef sukiyaki', 'rice', 'beef', [['', 199], ['雙倍肉', 259]], ['10:00–22:00 供應', 'Served 10:00–22:00']],
+  ['s1', 'sanshang', '牛肉炸醬麵', 'Beef zhajiang noodles', 'noodle', 'beef', [['', 99]]],
+  ['s2', 'sanshang', '番茄肉醬乾拌麵', 'Tomato pork-sauce noodles', 'noodle', 'pork', [['', 99]]],
+  ['s3', 'sanshang', '紅燒排骨麵', 'Braised pork rib noodles', 'noodle', 'pork', [['', 145]]],
+  ['s4', 'sanshang', '紅燒排骨飯', 'Braised pork rib rice', 'rice', 'pork', [['', 145]]],
+  ['s5', 'sanshang', '古早味雞腿飯', 'Old-style chicken leg rice', 'rice', 'chicken unknown', [['', 155]], ['部分門市供應；配菜含絞肉，官網未註明種類', 'Some branches only. Side contains minced meat of an unstated kind']],
+  ['s6', 'sanshang', '原汁牛肉麵', 'Classic beef noodle soup', 'noodle', 'beef', [['', 185]]],
+  ['s7', 'sanshang', '清燉牛肉麵', 'Clear-broth beef noodle soup', 'noodle', 'beef', [['', 185]]],
+  ['s8', 'sanshang', '番茄牛肉麵', 'Tomato beef noodle soup', 'noodle', 'beef', [['', 195]]],
+  ['s9', 'sanshang', '叻沙牛肉麵', 'Laksa beef noodles', 'noodle', 'beef', [['', 195]]],
+  ['s10', 'sanshang', '半筋半肉牛肉麵', 'Beef and tendon noodle soup', 'noodle', 'beef', [['', 195]], ['部分門市供應', 'Some branches only']],
+  ['s11', 'sanshang', '超大盛牛肉壽喜飯', 'Extra-large beef sukiyaki rice', 'rice', 'beef', [['', 195]]],
+  ['s12', 'sanshang', '牛三寶牛肉麵', 'Three-cut beef noodle soup', 'noodle', 'beef', [['', 210]]],
+  ['m1', 'mos', '摩斯熱狗堡', 'MOS hot dog', 'burger', 'pork', [['', 55]]],
+  ['m2', 'mos', '摩斯漢堡', 'MOS Burger', 'burger', 'beef pork', [['', 70]]],
+  ['m3', 'mos', '摩斯吉士漢堡', 'MOS Cheeseburger', 'burger', 'beef pork', [['', 75]]],
+  ['m4', 'mos', '摩斯鱈魚堡', 'Cod burger', 'burger', 'seafood', [['', 70]]],
+  ['m5', 'mos', '蜜汁烤雞堡', 'Honey grilled chicken burger', 'burger', 'chicken', [['', 70]]],
+  ['m6', 'mos', '蜜汁烤雞起司堡', 'Honey grilled chicken cheeseburger', 'burger', 'chicken', [['', 75]]],
+  ['m7', 'mos', '辣味吉利熱狗堡', 'Spicy chili hot dog', 'burger', 'beef pork', [['', 70]]],
+  ['m8', 'mos', '摩斯炸蝦堡', 'Fried shrimp burger', 'burger', 'seafood', [['', 80]]],
+  ['m9', 'mos', '薑燒珍珠堡', 'Ginger pork rice burger', 'burger', 'pork', [['', 70]]],
+  ['m10', 'mos', '燒肉珍珠堡', 'Yakiniku beef rice burger', 'burger', 'beef', [['', 75]]],
+  ['m11', 'mos', '杏鮑菇珍珠堡', 'King oyster mushroom rice burger', 'burger', 'veg', [['', 75]], ['官網標示素食可食', 'Marked vegetarian by the chain']],
+  ['m12', 'mos', '海洋珍珠堡', 'Seafood rice burger', 'burger', 'seafood', [['', 80]]],
+  ['m13', 'mos', '超級大麥杏鮑菇珍珠堡', 'Barley mushroom rice burger', 'burger', 'veg', [['', 80]], ['官網標示素食可食', 'Marked vegetarian by the chain']],
+  ['m14', 'mos', '摘鮮綠烤雞起司堡', 'Lettuce-wrap chicken cheeseburger', 'burger', 'chicken', [['', 80]], ['限量供應', 'Limited quantity']],
+  ['m15', 'mos', '輕檸雙牛堡', 'Lemon double beef burger', 'burger', 'beef', [['', 100]], ['限量供應', 'Limited quantity']],
+  ['m16', 'mos', '元氣牛肉珍珠堡', 'Beef and egg rice burger', 'burger', 'beef egg', [['', 110]], ['限量供應', 'Limited quantity']]
+].map(([id, shop, zh, en, kind, has, sizes, note]) => ({ id, shop, zh, en, kind, has: has.split(' '), sizes: sizes.map(([n, p]) => ({ n, p })), note }));
+const SIDES = {
+  yoshinoya: [['海帶芽味噌湯', 'Miso soup', 20], ['溫泉蛋', 'Soft egg', 25], ['金黃玉米粒', 'Sweetcorn', 25], ['韓式泡菜', 'Kimchi', 35], ['綜合沙拉', 'Salad', 50], ['茶碗蒸', 'Steamed egg', 55]],
+  sanshang: [['中杯飲料', 'Medium drink', 35], ['現燙青菜', 'Blanched greens', 45], ['皮蛋豆腐', 'Century egg tofu', 45], ['醬滷黑豆乾', 'Braised black tofu', 55]],
+  mos: []
+};
