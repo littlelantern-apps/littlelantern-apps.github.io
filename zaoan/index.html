@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>日日早安</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="home">
+  <header><div><h1>日日早安</h1><p id="date"></p></div><button id="openMe" class="me" aria-label="我的名片"><span id="mePic">我</span><b>我的名片</b></button></header>
+  <section><h2 id="todayTitle">今天推薦</h2><button id="today" class="today"><canvas width="1080" height="1080"></canvas></button><button id="sendToday" class="primary">傳送這張</button></section>
+  <nav id="cats" aria-label="分類"></nav>
+  <section id="grid" class="grid"></section>
+</main>
+<div id="editor" class="page" hidden>
+  <header class="bar"><button class="back">‹ 返回</button><b>製作圖片</b><span></span></header>
+  <div class="scroll"><canvas id="big" width="1080" height="1080"></canvas>
+    <div class="row"><button id="next" class="soft">換一句話</button><button id="smaller" class="soft" aria-label="字變小">字小</button><button id="bigger" class="soft" aria-label="字變大">字大</button></div>
+    <label>大標題<input id="title" maxlength="8"></label>
+    <label>祝福的話<textarea id="msg" rows="2" maxlength="60"></textarea></label>
+    <label class="check"><input type="checkbox" id="showMe"> 放上我的名字和照片</label>
+  </div>
+  <footer><button id="save" class="soft">存到相簿</button><button id="line" class="line">傳到 LINE</button><button id="more" class="link">用其他方式傳送</button></footer>
+</div>
+<div id="card" class="page" hidden>
+  <header class="bar"><button class="back">‹ 返回</button><b>我的名片</b><span></span></header>
+  <div class="scroll"><p class="hint">填一次就好，之後每張圖都會自動放上您的名字。資料只存在這支手機裡。</p>
+    <div class="pic"><img id="preview" alt="" hidden><span id="noPic">還沒有照片</span></div>
+    <input type="file" id="file" accept="image/*" hidden><div class="row"><button id="pick" class="soft">選照片</button><button id="unpic" class="soft">不放照片</button></div>
+    <label>名字<input id="name" maxlength="10" placeholder="例如：阿美"></label>
+    <label class="check"><input type="checkbox" id="mark"> 圖片角落顯示「日日早安 App」</label></div>
+  <footer><button id="done" class="primary">完成</button></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="scenes.js"></script><script src="app.js"></script>
+</body></html>
